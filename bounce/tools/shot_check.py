@@ -3,8 +3,8 @@
 
     msgs = check(S)          # S = an anim.Scene built by story.build(i)
 
-Flags, per shot (sampled just after the cut and at its middle):
-  BACK    the subject's face is turned more than 80 deg from the lens (Roblox faces are decals: side/back = no face)
+Flags, per shot (sampled across the shot, not just at the cut):
+  BACK    the subject's face is turned more than 70 deg from the lens (Roblox faces are decals: side/back = no face)
   BLOCK   another character or a box prop sits between the lens and the subject's head
   INSIDE  the camera is inside a character or a box prop
   EDGE    the subject's head is cut off or pushed to the frame edge
@@ -181,6 +181,13 @@ def _shot_problems(S, t, cam, subj, others):
     return out
 
 
+def _sample_times(t0, t1):
+    """Even samples across a shot, including near its end, so a late turn/block is not missed."""
+    d = max(0.0, t1 - t0)
+    lo, hi = t0 + 0.02, max(t0 + 0.02, t1 - 0.02)
+    return sorted({round(min(hi, max(lo, t0 + d * f)), 3) for f in (0.05, 0.25, 0.5, 0.75, 0.95)})
+
+
 def check(S, fps=12):
     S.prepare()
     msgs = []
@@ -189,13 +196,15 @@ def check(S, fps=12):
     for k, (t0, cam) in enumerate(cuts):
         t1 = cuts[k + 1][0] if k + 1 < len(cuts) else S.duration
         info = getattr(cam, "info", None) or {}
-        subs = [a for a in info.get("subjects", []) if a.visible_at(t0 + 0.05)]
+        subs = list(info.get("subjects", []))
         if not subs:
             continue
         seen = set()
         for subj in subs:                       # every subject of a group shot must read (face, not blocked)
             others = [a for a in cast if a is not subj]
-            for t in (min(t1 - 0.02, t0 + 0.15), (t0 + t1) / 2):
+            for t in _sample_times(t0, t1):
+                if not subj.visible_at(t):
+                    continue
                 for m in _shot_problems(S, t, cam, subj, others):
                     if len(subs) > 1 and m.startswith(("TINY", "EDGE: %s's head is at" % subj.name)):
                         continue                # group shots: size/edge judged on the group, not each member

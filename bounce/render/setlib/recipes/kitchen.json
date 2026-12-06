@@ -1,0 +1,28 @@
+{
+  "use": "kitchen, cooking, baking, stove, fridge, family breakfast, dinner at home",
+  "aliases": ["kitchen", "cooking", "baking", "stove", "fridge", "pantry", "breakfast", "dinner"],
+  "look": "interior",
+  "surface": "tile",
+  "ambience": ["amb_house", 34],
+  "stage": [-8, -4, 8, 6],
+  "lanes": [],
+  "spots": [[-10, 6, 180], [10, 6, 180]],
+  "size": [24, 16, 10],
+  "floor": "#d9d2c5",
+  "walls": {"back": "#f4ead8", "left": "#efe3ce", "right": "#efe3ce"},
+  "ceiling": true,
+  "windows": [{"wall": "back", "x": 5, "z": 6.0, "w": 4, "h": 2.6}],
+  "props": [
+    {"kind": "counter", "pos": [-8.5, -5.5], "w": 6, "d": 3, "yaw": 0},
+    {"kind": "counter", "pos": [8.5, -5.5], "w": 6, "d": 3, "yaw": 0},
+    {"kind": "stove", "pos": [0, -6.0], "yaw": 0},
+    {"kind": "fridge", "pos": [-12, -5.5], "yaw": 0},
+    {"kind": "table", "pos": [0, 0.5], "color": "#d6b98c"},
+    {"kind": "chair", "pos": [-2, 3], "yaw": 180},
+    {"kind": "chair", "pos": [2, 3], "yaw": 180},
+    {"kind": "chair", "pos": [-2, -2], "yaw": 0},
+    {"kind": "chair", "pos": [2, -2], "yaw": 0},
+    {"kind": "shelf", "pos": [11, -6], "yaw": 0},
+    {"kind": "plant", "pos": [-11, 4]}
+  ]
+}

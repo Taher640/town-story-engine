@@ -606,12 +606,102 @@ def finish_ribbon(k):
         k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
 
 
+# --------------------------------------------------------------- story props
+
+def envelope(k):
+    """A chunky cream envelope with a gold seal."""
+    k.box((1.8, 1.2, 0.12), (0, 0, 0.12), "#f5e9c9", bevel=0.06)
+    k.box((1.65, 0.08, 0.035), (0, 0.52, 0.205), "#d9c69a", bevel=0.01)
+    k.box((0.78, 0.08, 0.035), (0, 0.0, 0.205), "#d9c69a",
+          rot=(0, 0, 0), bevel=0.01)
+    k.sphere(0.13, (0, 0, 0.25), "#f5c542", emit=0.25)
+
+def treasure_chest(k):
+    """Closed wooden chest with gold bands and a glowing front emblem."""
+    k.box((3.8, 2.2, 1.65), (0, 0, 0.85), "#81502d", bevel=0.16)
+    k.box((3.95, 2.3, 0.22), (0, 0, 1.72), "#d69a45", bevel=0.06)
+    k.box((3.8, 2.2, 0.62), (0, 0, 2.12), "#9a6033", bevel=0.12)
+    for x in (-1.35, 1.35):
+        k.box((0.18, 2.28, 2.25), (x, 0, 1.15), "#e8b84e", bevel=0.035)
+    k.box((0.72, 0.12, 0.65), (0, -1.16, 1.15), "#facc15", emit=0.45, bevel=0.05)
+    k.sphere(0.19, (0, -1.25, 1.18), "#fff2a6", emit=1.0)
+
+def treasure_chest_open(k):
+    """Open version of the wooden chest for the reveal shot."""
+    k.box((3.8, 2.2, 1.65), (0, 0, 0.85), "#81502d", bevel=0.16)
+    k.box((3.95, 2.3, 0.22), (0, 0, 1.72), "#d69a45", bevel=0.06)
+    k.box((3.8, 0.35, 0.55), (0, 0.93, 2.05), "#9a6033", bevel=0.10)
+    k.box((3.8, 0.35, 0.55), (0, -0.93, 2.05), "#9a6033", bevel=0.10)
+    k.box((0.35, 1.5, 0.55), (-1.72, 0, 2.05), "#9a6033", bevel=0.10)
+    k.box((0.35, 1.5, 0.55), (1.72, 0, 2.05), "#9a6033", bevel=0.10)
+    # Raised lid, visibly open
+    k.box((3.8, 2.2, 0.42), (0, 0.8, 3.0),
+          "#9a6033", rot=(-35, 0, 0), bevel=0.12)
+    for x in (-1.35, 1.35):
+        k.box((0.18, 2.28, 2.25), (x, 0, 1.15), "#e8b84e", bevel=0.035)
+
+def gem(k):
+    """A faceted cyan power crystal: pointed top and bottom, bright core."""
+    k.cyl(1.10, 1.60, (0, 0, 1.40), "#22d3ee", r2=0.0, sides=6, rough=0.15, emit=0.7, bevel=0.02)
+    k.cyl(0.0, 1.20, (0, 0, 0.60), "#22d3ee", r2=1.10, sides=6, rough=0.15, emit=0.7, bevel=0.02)
+    k.cyl(0.55, 0.90, (0, 0, 1.35), "#a5f3fc", r2=0.0, sides=6, rough=0.1, emit=1.6, bevel=0.01)
+
+
+def desk(k):
+    """A school desk with its own chair: the chair sits at local y=-1.1, the desktop at +y."""
+    k.box((4.0, 2.2, 0.18), (0, 0.8, 2.05), "#c98b4b", bevel=0.05)
+    for sx in (-1.75, 1.75):
+        for sy in (-0.15, 1.75):
+            k.box((0.18, 0.18, 2.0), (sx, sy, 1.0), "#8a5a2b", bevel=0.02)
+    k.box((4.0, 0.12, 1.0), (0, 1.85, 1.55), "#c98b4b", bevel=0.02)   # modesty panel hides dangling legs
+    k.box((1.7, 1.6, 0.18), (0, -1.1, 1.05), "#3b82f6", bevel=0.04)
+    k.box((1.7, 0.16, 1.2), (0, -1.85, 1.65), "#3b82f6", bevel=0.03)
+    for sx in (-0.7, 0.7):
+        k.box((0.12, 0.12, 1.0), (sx, -1.1, 0.5), "#6b7280")
+    k.box((1.4, 1.8, 0.04), (0.6, 0.7, 2.16), "#f8fafc", bevel=0.0)
+
+
+def glider(k):
+    """A folded paper glider: visible wings, a tail fin and a patched tear on the right wing."""
+    k.box((0.55, 3.0, 0.22), (0, 0.25, 0.55), "#f8fafc", bevel=0.04)          # folded body
+    for sgn in (-1, 1):
+        k.box((2.15, 1.55, 0.10), (sgn * 1.10, -0.10, 0.72), "#eef2f7",
+              rot=(0, sgn * 20, sgn * 8), bevel=0.02)                           # swept wing
+    k.box((0.38, 1.05, 0.36), (0, -0.95, 0.86), "#dbe3ee", rot=(-22, 0, 0), bevel=0.03)
+    k.box((0.58, 0.42, 0.035), (1.28, 0.02, 0.80), "#cbd5e1", rot=(0, 20, 8), bevel=0.0)  # tear patch
+
+
+def silver_key(k):
+    """Oversized silver key, readable in a portrait close-up."""
+    k.cyl(0.42, 0.14, (-0.62, 0, 0.16), "#cbd5e1",
+          rot=(90, 0, 0), bevel=0.035)
+    k.cyl(0.22, 0.16, (-0.62, 0, 0.16), "#64748b",
+          rot=(90, 0, 0), bevel=0.025)
+    k.box((1.25, 0.18, 0.16), (0.12, 0, 0.16), "#dbe4ee", bevel=0.06)
+    k.box((0.20, 0.18, 0.38), (0.55, 0, -0.02), "#cbd5e1", bevel=0.035)
+    k.box((0.20, 0.18, 0.28), (0.90, 0, 0.03), "#cbd5e1", bevel=0.035)
+
+def paper_birds(k):
+    """A small flock of stylized glowing folded-paper birds."""
+    for i, (x, y, z) in enumerate((
+        (-1.8, 0.0, 0.2), (-0.9, 0.5, 0.8), (0.1, -0.2, 0.4),
+        (1.0, 0.4, 1.0), (1.9, -0.1, 0.3), (0.0, 0.9, 1.5)
+    )):
+        c = "#fff3b0" if i % 2 == 0 else "#b9e7ff"
+        k.box((0.72, 0.20, 0.16), (x, y, z), c, bevel=0.025)
+        k.box((0.48, 0.72, 0.10), (x - 0.25, y, z + 0.12),
+              c, rot=(0, -28, -18), bevel=0.02)
+        k.box((0.48, 0.72, 0.10), (x + 0.25, y, z + 0.12),
+              c, rot=(0, 28, 18), bevel=0.02)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
-    "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
+    "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework glider desk gem homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
+    "envelope treasure_chest treasure_chest_open silver_key paper_birds").split()}
 
 
 def build(name, parent=None):

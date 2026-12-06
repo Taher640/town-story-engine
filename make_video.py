@@ -140,51 +140,27 @@ def _hook_action(S, secs=1.0, fps=24):
 
 
 def cmd_check(a):
-    """Build every beat without rendering. Problems: collisions, a hook with no motion in its first second,
-    shots longer than 3 s, unknown sets."""
+    """Build every beat without rendering and report every staging/timing problem. Exits 1 when any remain."""
     d = clip_dir(a.name)
     sys.path[:0] = [os.path.join(B, "core"), os.path.join(B, "moves"), os.path.join(B, "camera")]
-    import setinfo
-    st = _story(d)
-    bad = 0
     sys.path.insert(0, os.path.join(B, "tools"))
-    pp = os.path.join(d, "plan.json")
-    if os.path.exists(pp):                  # the picture shows what the line says (user rule 2026-11-19)
-        sys.path.insert(0, os.path.join(B, "tools"))
-        import picture_check
-        for i, missing, waived, warn in picture_check.check_plan(json.load(open(pp, encoding="utf8"))):
-            for word, need in missing:
-                bad += 1
-                print("beat %2d PICTURE: the line says %r but the beat stages none of: %s" % (i, word, need))
-            for word, why in waived:
-                print("beat %2d picture waiver %r: %s   <- show the user" % (i, word, why))
-            for x in warn:
-                print("beat %2d picture warning: %s" % (i, x))
-    for i, seg in enumerate(st.SEGMENTS):
-        name, t0, t1, set_name = seg[:4]
-        os.environ["SEG"] = str(i)
-        S = st.build(i)
-        msgs = []
-        if set_name.replace("_night", "") not in setinfo.SETS and set_name not in setinfo.SETS:
-            msgs.append("unknown set %r: build it (render/setlib) first" % set_name)
-        for t, x, y, ov in S.collisions():
-            msgs.append("bodies overlap: %s + %s at %.2fs (%.2f studs)" % (x, y, t, ov))
-        import shot_check                     # camera + extras/creature checks (OLD_VIDEO_ISSUES.md 10-18)
-        msgs += shot_check.check(S)
-        cuts = sorted([c[0] for c in S.cuts] + [S.duration])
-        for c0, c1 in zip(cuts, cuts[1:]):
-            if c1 - c0 > 3.05:
-                msgs.append("shot %.1f-%.1fs is %.1fs long (max 3 s)" % (c0, c1, c1 - c0))
-        if i == 0:
-            ok, what = _hook_action(S)
-            if not ok:
-                msgs.append("HOOK: nothing big happens in the first second (%s): stage this premise's own action "
-                            "at w0 (a fall, crowd surge, crash, prop flying in, growing...)" % what)
-        print("beat %2d %-14s %5.2f-%5.2f %-16s %s" % (i, name, t0, t1, set_name, "ok" if not msgs else ""))
-        for m in msgs:
-            print("    - " + m)
-        bad += len(msgs)
-    print("\n%d problem(s)" % bad)
+    import preflight
+    n = preflight.report(preflight.audit(d))
+    if n:
+        sys.exit(1)
+
+
+def _gate(a, what):
+    """Refuse preview/final when the same checks that `check` runs have any problem."""
+    if getattr(a, "force", False):
+        print("WARNING: --force given; rendering despite validation problems.")
+        return True
+    sys.path[:0] = [os.path.join(B, "core"), os.path.join(B, "moves"), os.path.join(B, "camera"),
+                    os.path.join(B, "tools")]
+    import preflight
+    if preflight.gate(clip_dir(a.name), what):
+        return True
+    return False
 
 
 def _render(a, extra):
@@ -205,7 +181,8 @@ def cmd_demo(a):
     print("1/3 making the voice...")
     cmd_voice(a)
     print("2/3 checking the staging...")
-    cmd_check(a)
+    if not _gate(a, "the demo video"):
+        return
     print("3/3 drawing the video (about 1-5 minutes)...")
     if a.final:
         _render(a, ["--res", "1080x1920", "--samples", "24", "--quality", "final", "--jobs", a.jobs])
@@ -239,6 +216,7 @@ def main():
     ap.add_argument("--jobs", default=None)
     ap.add_argument("--redo", action="store_true", help="voice: make a new voice even if one exists")
     ap.add_argument("--final", action="store_true", help="demo: full quality 1080x1920")
+    ap.add_argument("--force", action="store_true", help="render even if validation finds problems (not recommended)")
     a = ap.parse_args()
     if a.cmd == "cast":
         return cmd_cast()
@@ -257,13 +235,19 @@ def main():
     elif a.cmd == "check":
         cmd_check(a)
     elif a.cmd == "preview":
+        if not _gate(a, "the preview"):
+            return
         _render(a, ["--res", "540x960", "--samples", "8", "--jobs", "4"])
         subprocess.run([sys.executable, os.path.join(B, "tools", "frame_qc.py"), clip_dir(a.name)])
     elif a.cmd == "final":
+        if not _gate(a, "the final video"):
+            return
         _render(a, ["--res", "1080x1920", "--samples", "24", "--quality", "final", "--jobs", a.jobs])
     elif a.cmd == "dub":
         cmd_dub(a)
     elif a.cmd == "post":
+        if not _gate(a, "the re-encode"):
+            return
         _render(a, ["--only-post"])
 
 

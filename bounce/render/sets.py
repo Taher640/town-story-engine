@@ -99,10 +99,16 @@ SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "
 def look_for(set_name, override=None):
     """Look dict for a set; override: a look name or a dict of keys to replace (from bake.json "look")."""
     base = SET_LOOK.get(set_name, "night" if str(set_name).endswith("night") else "day")
+    rb = set_name[:-6] if str(set_name).endswith("_night") and set_name != "baseplate_night" else set_name
     jp = os.path.join(HERE, "setlib", str(set_name) + ".json")          # saved sets declare their look
     if set_name not in SET_LOOK and os.path.exists(jp):
         import json
         base = json.load(open(jp, encoding="utf8")).get("look", base)
+    rp = os.path.join(HERE, "setlib", "recipes", str(rb) + ".json")   # recipe sets too
+    if set_name not in SET_LOOK and os.path.exists(rp):
+        import json
+        r = json.load(open(rp, encoding="utf8"))
+        base = "night" if str(set_name).endswith("_night") else r.get("look", base)
     if isinstance(override, str):
         base, override = override, None
     lk = {k: (dict(v) if isinstance(v, dict) else v) for k, v in LOOKS[base].items()}
@@ -1031,7 +1037,9 @@ def build(name, scene, look=None):
     if s["energy"] > 0:
         sun(s["energy"], s["elev"], s["az"], s["color"], s["angle"], s.get("shadow", True))
     base = name[:-6] if name.endswith("_night") and name != "baseplate_night" else name
-    if base == "driveway":
+    if base in ("baseplate", "baseplate_night"):
+        _baseplate_set(rng, night)
+    elif base == "driveway":
         _driveway_set(rng)
     elif base in SCHOOL_SETS:
         import sets_school
@@ -1043,8 +1051,16 @@ def build(name, scene, look=None):
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         mod.build(rng, lk)
+    elif os.path.exists(os.path.join(HERE, "setlib", "recipes", base + ".json")):
+        # recipe sets: one generic builder, many JSON places (render/setlib/recipes/<name>.json)
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("setlib_generated", os.path.join(HERE, "setlib", "generated.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        mod.build(rng, lk, base)
     else:
-        _baseplate_set(rng, night)
+        raise ValueError("unknown set %r: no built-in builder, setlib/%s.py or setlib/recipes/%s.json found"
+                         % (name, base, base))
     return dict(night=night, look=lk)
 
 

@@ -1,5 +1,5 @@
 {
- "_doc": "Words a line can name that MUST be visibly staged in that beat (user rule 2026-11-19: the picture shows what the narrator says). Each entry: words (forms that trigger it), need (ANY one of these satisfies it; 'a+b' = both). Evidence: set:<set>, prop:<name> (a plan prop with that name), model:<name> (a prop with a real model, not a box), held:<item> (do hold/selfie/photo), verb:<verb>, creature:<style> (turkeys entry), bus, crowd (followers block or 6+ extras). Add words as new stories need them. A beat may waive one with \"not_shown\": {\"word\": \"why\"}; check prints every waiver for the user.",
+ "_doc": "Words a line can name that MUST be visibly staged in that beat (user rule 2026-11-19: the picture shows what the narrator says). Each entry: words (forms that trigger it), need (ANY one of these satisfies it; 'a+b' = both), optional ignore_phrases (regexes for senses of those words that are NOT this object, e.g. 'steps forward' is walking, not stairs; matching text is removed before the words are looked up). Evidence: set:<set>, prop:<name> (a plan prop with that name), model:<name> (a prop with a real model, not a box), held:<item> (do hold/selfie/photo), verb:<verb>, creature:<style> (turkeys entry), bus, crowd (followers block or 6+ extras). Add words as new stories need them. A beat may waive one with \"not_shown\": {\"word\": \"why\"}; check prints every waiver for the user.",
  "entries": [
   {
    "words": [
@@ -313,6 +313,13 @@
    ],
    "need": [
     "prop:stairs"
+   ],
+   "ignore_phrases": [
+    "\\bdance\\s+steps?\\b",
+    "\\b(?:her|his|their)\\s+steps?\\b",
+    "\\b(?:take|takes|took|taking)\\s+(?:(?:a\\s+couple(?:\\s+of)?|a\\s+few|a|an|one|two|three|four|five|six|seven|eight|nine|ten|few|several|some|many|another|\\d+)\\s+(?:\\w+\\s+)?)?steps?\\b",
+    "(?<!\\bthe )(?<!\\bthese )(?<!\\bthose )(?<!\\ba )(?<!\\ban )(?<!\\bsome )(?<!\\bmy )(?<!\\bhis )(?<!\\bher )(?<!\\btheir )(?<!\\bour )(?<!\\byour )(?<!\\bits )\\bsteps?\\s+(?:forward|forwards|back|backward|backwards|closer|nearer|away|aside)\\b",
+    "\\bsteps?\\s+(?:in|into|inside|onto|through|past|over|out of|up to|down to)\\b"
    ]
   },
   {
@@ -323,6 +330,10 @@
     "set:dining_room",
     "set:cafeteria",
     "prop:table"
+   ],
+   "ignore_phrases": [
+    "\\b(?:multiplication|periodic|times|truth)\\s+table\\b",
+    "\\btable\\s+of\\s+contents\\b"
    ]
   },
   {
@@ -385,8 +396,7 @@
   },
   {
    "words": [
-    "bedroom",
-    "room"
+    "bedroom"
    ],
    "need": [
     "set:bedroom"
@@ -455,6 +465,9 @@
    ],
    "need": [
     "verb:sit"
+   ],
+   "ignore_phrases": [
+    "\\b(?:offer|offers|offered|save|saves|saved|keep|keeps|kept|give|gives|gave)\\s+(?:\\w+\\s+){0,3}?(?:a|the|his|her|their|your|my|our)\\s+seat\\b"
    ]
   },
   {
@@ -530,6 +543,9 @@
    ],
    "need": [
     "verb:give"
+   ],
+   "ignore_phrases": [
+    "\\b(?:my|your|his|her|its|our|their|the|both|own)\\s+hands?\\b"
    ]
   },
   {
@@ -667,16 +683,6 @@
   },
   {
    "words": [
-    "spots",
-    "spot",
-    "spotted"
-   ],
-   "need": [
-    "bug:spots"
-   ]
-  },
-  {
-   "words": [
     "antennae",
     "antenna"
    ],
@@ -693,7 +699,9 @@
    "need": [
     "bug:wings",
     "creature:firefly",
-    "creature:queen"
+    "creature:queen",
+    "held:glider",
+    "prop:glider"
    ]
   },
   {
@@ -763,6 +771,11 @@
    ],
    "need": [
     "verb:draw"
+   ],
+   "ignore_phrases": [
+    "\\b(?:in|into|form|forming|formed|make|making|made|stand|standing|stood|gather|gathering|gathered|sit|sitting|sat|arrange|arranged|around)\\s+(?:a|the|one|their|our|his|her|its)?\\s*(?:big|small|wide|tight|loose|perfect)?\\s*circle\\b",
+    "\\bcircle\\s+(?:of|around)\\b",
+    "\\bdraw(?:s|ing|n)?\\s+(?:the\\s+)?attention\\b"
    ]
   },
   {

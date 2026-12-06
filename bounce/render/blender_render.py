@@ -47,6 +47,8 @@ QUALITY = opt("--quality", "auto")
 if QUALITY == "auto":
     QUALITY = "final" if (RES[0] >= 1080 or SAMPLES >= 32) else "preview"
 FACES = os.path.join(ROOT, "assets", "generated", "faces")
+RENDER_BACKEND = os.environ.get("CHROMA_RENDER_ENGINE", "eevee").strip().lower()
+CPU_CYCLES = RENDER_BACKEND in ("cycles", "cycles_cpu", "cpu")
 
 data = json.load(open(bake_path))
 frames = data["frames"]
@@ -57,7 +59,7 @@ LOOK = bsets.look_for(SET_NAME, opt("--look", None) or data.get("look"))
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
-scene.render.engine = "BLENDER_EEVEE"
+scene.render.engine = "CYCLES" if CPU_CYCLES else "BLENDER_EEVEE"
 scene.render.resolution_x, scene.render.resolution_y = RES
 scene.render.resolution_percentage = 100
 scene.render.fps = data["fps"]
@@ -65,31 +67,41 @@ scene.frame_start, scene.frame_end = 1, len(frames)
 if FR:
     a, b = FR.split("-")
     scene.frame_start, scene.frame_end = int(a), int(b)
-ee = scene.eevee
-ee.taa_render_samples = SAMPLES
 final = QUALITY == "final"
-for attr, val in (("use_shadows", True), ("use_raytracing", final), ("shadow_ray_count", 3 if final else 1),
-                  ("shadow_step_count", 12 if final else 6), ("use_fast_gi", True),
-                  ("fast_gi_distance", 6.0), ("shadow_resolution_scale", 1.0 if final else 0.5),
-                  ("bokeh_max_size", 60.0), ("gi_diffuse_bounces", 2)):
+if CPU_CYCLES:
+    # Headless macOS sessions can report no Metal device even when the host has an Apple GPU.
+    # Cycles CPU preserves the full CHROMA scene/material/animation pipeline without depending on Metal.
+    scene.cycles.device = "CPU"
+    scene.cycles.samples = max(4, SAMPLES)
+    scene.cycles.use_denoising = True
+    scene.render.threads_mode = "FIXED"
+    scene.render.threads = max(1, min(os.cpu_count() or 4, 8))
+else:
+    ee = scene.eevee
+    ee.taa_render_samples = SAMPLES
+    for attr, val in (("use_shadows", True), ("use_raytracing", final), ("shadow_ray_count", 3 if final else 1),
+                      ("shadow_step_count", 12 if final else 6), ("use_fast_gi", True),
+                      ("fast_gi_distance", 6.0), ("shadow_resolution_scale", 1.0 if final else 0.5),
+                      ("bokeh_max_size", 60.0), ("gi_diffuse_bounces", 2)):
+        try:
+            setattr(ee, attr, val)
+        except Exception:
+            pass
     try:
-        setattr(ee, attr, val)
+        ee.ray_tracing_options.resolution_scale = "2"
     except Exception:
         pass
-try:
-    ee.ray_tracing_options.resolution_scale = "2"
-except Exception:
-    pass
 scene.view_settings.view_transform = "Standard"
 scene.view_settings.look = "None"
 scene.view_settings.exposure = 0.0
 scene.render.use_motion_blur = BLUR > 0
 if BLUR > 0:
     scene.render.motion_blur_shutter = BLUR
-    try:
-        ee.motion_blur_steps = 2
-    except Exception:
-        pass
+    if not CPU_CYCLES:
+        try:
+            ee.motion_blur_steps = 2
+        except Exception:
+            pass
 scene.render.image_settings.file_format = "PNG"
 try:
     bpy.context.preferences.system.anisotropic_filter = "FILTER_16"   # keeps the stud grid crisp to the horizon
@@ -481,7 +493,8 @@ def build_compositor(lk):
         pass
 
 
-build_compositor(LOOK)
+if not CPU_CYCLES:
+    build_compositor(LOOK)
 
 
 # ------------------------------------------------------------------ DOF
@@ -638,6 +651,6 @@ for ob in list(bpy.data.objects) + [cam.data]:
 os.makedirs(outdir, exist_ok=True)
 scene.render.filepath = os.path.join(outdir, "")
 scene.render.use_file_extension = True
-print("LOOK", LOOK["name"], "quality", QUALITY, "dof", "auto" if DOF == 0 else DOF)
+print("LOOK", LOOK["name"], "quality", QUALITY, "engine", "cycles-cpu" if CPU_CYCLES else "eevee", "dof", "auto" if DOF == 0 else DOF)
 bpy.ops.render.render(animation=True)
 print("RENDERED", scene.frame_start, scene.frame_end, "->", outdir)

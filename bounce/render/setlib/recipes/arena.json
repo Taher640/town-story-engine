@@ -1,0 +1,25 @@
+{
+  "use": "arena, colosseum, battlefield, fantasy arena, throne room, tournament, final battle",
+  "aliases": ["arena", "colosseum", "battlefield", "battle arena", "throne room", "tournament", "final battle", "dungeon"],
+  "look": "dusk",
+  "surface": "concrete",
+  "ambience": ["amb_night", 30],
+  "stage": [-14, -10, 14, 10],
+  "lanes": [],
+  "spots": [[-20, 12, 180], [20, 12, 180]],
+  "size": [54, 44, 16],
+  "floor": "#c2a878",
+  "props": [
+    {"kind": "bleachers", "pos": [0, 16], "yaw": 180},
+    {"kind": "pillar", "pos": [-18, -8]},
+    {"kind": "pillar", "pos": [18, -8]},
+    {"kind": "pillar", "pos": [-18, 8]},
+    {"kind": "pillar", "pos": [18, 8]},
+    {"kind": "torch", "pos": [-10, -12]},
+    {"kind": "torch", "pos": [10, -12]},
+    {"kind": "throne", "pos": [0, -14], "yaw": 0, "color": "#92400e"},
+    {"kind": "portal", "pos": [0, 0], "color": "#a855f7"},
+    {"kind": "crate", "pos": [-12, 2], "size": 2.2},
+    {"kind": "crate", "pos": [12, 2], "size": 2.0}
+  ]
+}

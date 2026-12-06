@@ -15,12 +15,24 @@ VOCAB = json.load(open(os.path.join(HERE, "..", "core", "picture_words.json"), e
 import sys  # noqa: E402
 sys.path.insert(0, os.path.join(HERE, "..", "core"))
 import propinfo  # noqa: E402
+import setinfo  # noqa: E402
 RENDERABLE_HELD = set(propinfo.HAND)            # hand items the renderer builds (proplib + phone/camera)
 
 
 def _evidence(b):
     ev = set()
-    ev.add("set:" + b.get("set", ""))
+    s = b.get("set")
+    if isinstance(s, str) and s:
+        ev.add("set:" + s)
+        alias = setinfo.resolve(s)
+        if alias and alias != s:
+            ev.add("set:" + alias)             # school_front_night also satisfies "street" (school_front)
+        if s.endswith("_night") and s != "baseplate_night":
+            base = s[:-6]
+            if setinfo.exists(base):
+                ev.add("set:" + base)          # school_hall_night also satisfies "hallway" (school_hall)
+        for kind in setinfo.built_in_props(s):  # a recipe's desk/table/stove is really in the picture
+            ev.add("prop:" + kind)
     for p in b.get("props", []):
         for nm in {p.get("name"), p.get("prop")} - {None}:
             ev.add("prop:" + nm.lower())
@@ -28,6 +40,16 @@ def _evidence(b):
                 ev.add("model:" + nm.lower())
         if p.get("prop") in ("homework", "homework_desk"):
             ev.add("prop:homework")
+        path = p.get("path") or []
+        if len(path) > 1:
+            z0 = path[0][4] if len(path[0]) > 4 else 0.0
+            z1 = path[-1][4] if len(path[-1]) > 4 else 0.0
+            dx = float(path[-1][1]) - float(path[0][1])
+            dy = float(path[-1][2]) - float(path[0][2])
+            if abs(float(z1) - float(z0)) > 0.6:
+                ev.update({"verb:fly", "verb:fall", "verb:drop"})   # a prop really lifts off / drops
+            elif (dx * dx + dy * dy) ** 0.5 > 3.0:
+                ev.add("verb:fly")                                   # a prop really crosses the set
     for d in b.get("do", []):
         v = d.get("do")
         ev.add("verb:" + str(v))
@@ -86,14 +108,23 @@ def _words(text):
     return [w for w in re.findall(r"[a-z][a-z'\-]*", text.lower())]
 
 
+def _entry_words(text, entry):
+    """Words in text minus the senses this entry opts out of (e.g. "steps forward" is walking, not stairs)."""
+    for pat in entry.get("ignore_phrases", ()):
+        text = re.sub(pat, " ", text)
+    return set(_words(text))
+
+
 def check_beat(b):
     """-> (missing [(word, need)], waived [(word, why)], warnings [str])"""
     ev = _evidence(b)
-    words = set(_words(b["text"]))
+    text = b["text"].lower()
+    words = set(_words(text))
     waive = {k.lower(): v for k, v in (b.get("not_shown") or {}).items()}
     missing, waived, warn = [], [], []
     for e in VOCAB:
-        hit = next((w for w in e["words"] if w in words), None)
+        hits = _entry_words(text, e) if e.get("ignore_phrases") else words
+        hit = next((w for w in e["words"] if w in hits), None)
         if hit is None:
             continue
         ok = any(all(part in ev for part in need.split("+")) for need in e["need"])

@@ -1,6 +1,8 @@
 # your private stuff
 keys.env
 settings.json
+# local Python environment
+.venv/
 # made while rendering
 __pycache__/
 bounce/clips/*/

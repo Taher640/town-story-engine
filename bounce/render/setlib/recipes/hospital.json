@@ -1,0 +1,23 @@
+{
+  "use": "hospital, clinic, doctor's office, exam room, ward, nurse, patient, check-up",
+  "aliases": ["hospital", "clinic", "doctor's office", "doctor office", "exam room", "ward", "nurse", "patient", "check-up", "checkup"],
+  "look": "interior",
+  "surface": "tile",
+  "ambience": ["amb_house", 34],
+  "stage": [-9, -4, 9, 7],
+  "lanes": [],
+  "spots": [[-12, 7, 180], [12, 7, 180]],
+  "size": [28, 20, 10],
+  "floor": "#d7e8e5",
+  "walls": {"back": "#d9f3ea", "left": "#cfeae1", "right": "#cfeae1"},
+  "ceiling": true,
+  "windows": [{"wall": "back", "x": -8, "z": 6.2, "w": 5, "h": 3}],
+  "props": [
+    {"kind": "medical", "pos": [-2, -5.5], "yaw": 90, "cabinet": true, "cab_dx": 8},
+    {"kind": "counter", "pos": [-10, -6], "w": 6, "d": 3, "yaw": 0},
+    {"kind": "monitor", "pos": [2, -7], "yaw": 0},
+    {"kind": "chair", "pos": [7, 1], "yaw": 200},
+    {"kind": "plant", "pos": [11, -7]},
+    {"kind": "box", "pos": [9, -6, 1.4], "size": [1.0, 1.0, 2.8], "color": "#cbd5e1"}
+  ]
+}

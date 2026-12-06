@@ -1,0 +1,24 @@
+{
+  "use": "football field, soccer pitch, stadium, sports match, goal, game day, bleachers",
+  "aliases": ["football field", "soccer field", "soccer pitch", "stadium", "bleachers", "game day", "sports field"],
+  "look": "day",
+  "surface": "grass",
+  "ambience": ["amb_park", 28],
+  "stage": [-20, -15, 20, 15],
+  "lanes": [[-40, -24, 40, -24], [-40, 24, 40, 24]],
+  "spots": [[-28, 22, 180], [28, 22, 180]],
+  "size": [90, 60, 12],
+  "floor": "#3f8f3a",
+  "props": [
+    {"kind": "goal", "pos": [0, -24], "yaw": 0},
+    {"kind": "goal", "pos": [0, 24], "yaw": 180},
+    {"kind": "bleachers", "pos": [0, 18], "yaw": 180},
+    {"kind": "streetlamp", "pos": [-34, -20]},
+    {"kind": "streetlamp", "pos": [34, -20]},
+    {"kind": "box", "pos": [0, 0, 0.02], "size": [56, 0.18, 0.04], "color": "#f8fafc"},
+    {"kind": "box", "pos": [0, -10, 0.02], "size": [56, 0.18, 0.04], "color": "#f8fafc"},
+    {"kind": "box", "pos": [0, 10, 0.02], "size": [56, 0.18, 0.04], "color": "#f8fafc"},
+    {"kind": "box", "pos": [0, -2, 0.02], "size": [0.18, 52, 0.04], "color": "#f8fafc"},
+    {"kind": "box", "pos": [28, 20, 3.5], "size": [8, 0.5, 3.0], "color": "#1f2937"}
+  ]
+}

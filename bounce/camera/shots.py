@@ -350,7 +350,7 @@ def _backing_az(S, centre, caz, fov):
 
 
 def frame(S, subject, t, size="medium", height="chest", az=0.0, fov=None, side=0.0, el=None, face_y=None,
-          backing=False, width=None, world_az=False, top_y=None):
+          backing=False, width=None, world_az=False, top_y=None, aim=None):
     """Camera channel values framing `subject` (actor, box prop dict, or a LIST of them) at t, from the posed
     bodies (actor.bounds). size: wide | medium | close | xclose | group | a number (projected span / frame
     height). height: chest | ground | high | top | shoulder | studs. az: degrees around the first subject from
@@ -374,6 +374,13 @@ def frame(S, subject, t, size="medium", height="chest", az=0.0, fov=None, side=0
         tgt = ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, sum(h[2] for h in heads) / len(heads))
     else:
         tgt = heads[0]
+    if not group and aim is not None and not _is_actor(subs[0]):
+        ax, ay, az0 = aim
+        px, py, pz = subs[0]["pos"]
+        yaw = math.radians(_yaw(subs[0], t))
+        tgt = (px + ax * math.cos(yaw) - ay * math.sin(yaw),
+               py + ax * math.sin(yaw) + ay * math.cos(yaw),
+               pz + az0)
     frac = None
     if size != "group":
         frac = P["size"].get(size, size) if isinstance(size, str) else float(size)
@@ -410,11 +417,14 @@ def frame(S, subject, t, size="medium", height="chest", az=0.0, fov=None, side=0
     top_u = max(_dot((h[0], h[1], h[2] + 1.2), up) for h in heads)   # head top incl. hair (bounds: +0.6+0.6)
     if face_y is not None:
         v_head = face_y
+    elif not group and not _is_actor(subs[0]):
+        # Props have no head: centre the requested detail/aim point directly.
+        v_head = 0.5
     elif group or (frac is not None and frac < 0.4):
-        v_head = P["wide_centre"] - (head_u - cu) / vh  # span centre at 60 % from the top
-        v_head = max(v_head, 0.31 + (top_u - head_u) / vh)   # ... but never a head top above 31 %
+        v_head = P["wide_centre"] - (head_u - cu) / vh
+        v_head = max(v_head, 0.31 + (top_u - head_u) / vh)
     else:
-        v_head = top_y + (top_u - head_u) / vh if top_y is not None else             _top_y(frac, size) + (top_u - head_u) / vh
+        v_head = top_y + (top_u - head_u) / vh if top_y is not None else _top_y(frac, size) + (top_u - head_u) / vh
     return dict(tx=tgt[0], ty=tgt[1], tz=tgt[2], dist=dist, az=caz, el=e, fov=fov, roll=0.0,
                 sx=-side * ASPECT, sy=v_head - 0.5)
 
@@ -473,7 +483,7 @@ def _cut(S, t, v, subjects, kind, move="push", amount=None, drift=None, roll=0.0
 def shot(S, t, subject, size="medium", height="chest", az=0.0, move="push", amount=None, drift=None,
          roll=0.0, fov=None, side=0.0, el=None, face_y=None, backing=False, width=None, world_az=False,
          orbit=None, orbit_drift=None, pan=0.0, tilt=0.0, dolly=None, decay=None, follow=None, lead=None,
-         start=None, fg=None, pose_t=None, top_y=None):
+         start=None, fg=None, pose_t=None, top_y=None, aim=None, track="auto"):
     """Hard cut at t to a camera on `subject` (actor, box prop or a list = two-shot / group) that opens at FULL
     speed and eases out exponentially (velocity x0.85/fr: 85 % of the move done by fr 12), then drifts at a
     constant rate forever. The framing given (see `frame`) is where the ease-out SETTLES.
@@ -481,15 +491,25 @@ def shot(S, t, subject, size="medium", height="chest", az=0.0, move="push", amou
     -15 %); drift: %/fr after (push 0.35, pull 0.30, orbit 0.22 out). roll: deg/fr creep. orbit: deg of az in
     the ease-out (orbit move 20); orbit_drift: deg/fr. pan/tilt: deg riding the ease-out (ref ratio ~0: keep 0).
     follow: True = damped follow of the first actor (0.15/fr, z 0.35, lead room `lead` 0.12 of frame width).
+    track: "auto" = follow a single actor's yaw changes (keeps the opening angle through turns); False holds a
+    deliberate locked angle. world_az shots stay absolute and never track.
     fg: an actor/prop that should be foreground (check() warns if it is not in frame).
     pose_t: frame the pose the subject has at this time instead of at t (e.g. the seated pose of a sit that
     starts in the shot).
     Ref: V2 S1 trunk push (8.70, 7.70, 6.87 ... %/fr, x0.885, then 0.82 %/fr), V1 S4 pull -15.5 % in 8 fr.
     Returns the new Camera."""
-    v = frame(S, subject, t if pose_t is None else pose_t, size, height, az, fov, side, el, face_y, backing,
-              width, world_az, top_y)
-    return _cut(S, t, v, subject, "shot", move, amount, drift, roll, orbit, orbit_drift, pan, tilt, dolly, decay,
-                follow, lead, start, fg)
+    subs = subject if isinstance(subject, (list, tuple)) else [subject]
+    actors = [s for s in subs if _is_actor(s)]
+    if track == "auto":
+        track = not world_az and len(subs) == 1 and len(actors) == 1
+    ref_t = pose_t if pose_t is not None else t
+    v = frame(S, subject, ref_t, size, height, az, fov, side, el, face_y, backing,
+              width, world_az, top_y, aim)
+    cam = _cut(S, t, v, subject, "shot", move, amount, drift, roll, orbit, orbit_drift, pan, tilt, dolly, decay,
+               follow, lead, start, fg)
+    if track and actors and not world_az and subs[0] is actors[0]:
+        _track_yaw(cam, actors[0], ref_t)
+    return cam
 
 
 def ots(S, t, subject, over, side="right", size=0.30, fov=55.0, height=None, move="push", amount=None,
@@ -569,12 +589,33 @@ def _follow(S, cam, actor, t0, alpha=0.15, lead=None, wz=None, dead=None):
         dx, dy, dz, vx, vy = arr[i]
         ez = math.copysign(max(0.0, abs(dz) - dead), dz) * wz
         b = cam.rig.base(tt)
-        ra = math.radians(b["az"])
+        az = b["az"]
+        track = getattr(cam, "track_az", None)    # _track_yaw adds its offset after this layer is installed
+        if track is not None:
+            az += (track(tt) or {}).get("az", 0.0)
+        ra = math.radians(az)
         right = (-math.cos(ra), -math.sin(ra))
         vr = vx * right[0] + vy * right[1]
         vw = 2 * b["dist"] * math.tan(math.radians(b["fov"]) / 2) * ASPECT
         ld = lead * vw * math.tanh(vr / 2.0)
         return dict(dx=dx + ld * right[0], dy=dy + ld * right[1], dz=ez)
+    rig(cam).off(off)
+
+
+def _track_yaw(cam, actor, t0):
+    """Orbit the camera with the actor's yaw changes, preserving the opening angle from `frame()`.
+
+    `frame()` chooses az once, relative to the actor's yaw at the cut. Without this layer a turn or a walk-away
+    leaves the camera behind and the next frames show the back of the head. The offset is additive, so an
+    intentional az (three-quarter, profile, low/high) is kept; only the actor's rotation is followed."""
+    yaw0 = _yaw(actor, t0)
+
+    def off(tt):
+        if tt < t0:
+            return {}
+        return dict(az=_yaw(actor, tt) - yaw0)
+
+    cam.track_az = off                        # _follow reads this so lead room follows the tracked view
     rig(cam).off(off)
 
 

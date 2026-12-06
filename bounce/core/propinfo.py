@@ -22,6 +22,9 @@ PROPS = {
     "cookie":       dict(size=(0.6, 0.6, 0.15), hand=True),
     "pizza_slice":  dict(size=(1.0, 1.4, 0.15), hand=True),
     "homework":     dict(size=(1.3, 1.7, 0.12), hand=True),
+    "glider":       dict(size=(4.0, 3.2, 1.2), hand=True),
+    "desk":         dict(size=(4.2, 4.4, 2.5)),
+    "gem":          dict(size=(2.2, 2.2, 2.4)),
     "phone":        dict(size=(0.55, 0.12, 0.95), hand=True),          # built in blender_render._hand_item
     "camera":       dict(size=(1.0, 0.6, 0.65), hand=True),
     # table / floor props
@@ -71,6 +74,13 @@ PROPS = {
     "map_pile":     dict(size=(3.0, 2.0, 0.4)),
     "pizza_box_open": dict(size=(2.4, 2.4, 2.6), hand=True),
     "finish_ribbon": dict(size=(8.4, 0.6, 4.8)),
+
+    "envelope": dict(size=(1.8, 1.2, 0.35), hand=True),
+    "treasure_chest": dict(size=(3.95, 2.3, 2.35)),
+    "treasure_chest_open": dict(size=(3.95, 2.3, 3.5)),
+    "silver_key": dict(size=(1.5, 0.5, 0.6), hand=True),
+    "paper_birds": dict(size=(5.0, 2.0, 2.0)),
+
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}
 
@@ -106,6 +116,15 @@ def seat(set_name, name, props=()):
                 x, y = p["pos"][0] + ox * c - oy * s, p["pos"][1] + ox * s + oy * c
                 return dict(x=x, y=y, yaw=p.get("yaw", 0), h=1.66)
         raise ValueError("sit on %r: the beat has no swing_set prop" % name)
+    if name == "desk":
+        for p in props:                      # sit on the chair built into a staged school desk
+            if p.get("prop") == "desk":
+                yaw = p.get("yaw", 0)
+                c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+                ox, oy = 0.0, -1.1
+                return dict(x=p["pos"][0] + ox * c - oy * s, y=p["pos"][1] + ox * s + oy * c,
+                            yaw=yaw, h=1.05)
+        raise ValueError("sit on desk: the beat has no desk prop")
     x, y, yaw, h = SEATS[set_name][name]
     return dict(x=x, y=y, yaw=yaw, h=h)
 

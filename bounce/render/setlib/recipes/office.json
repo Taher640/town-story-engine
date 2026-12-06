@@ -1,0 +1,26 @@
+{
+  "use": "office, workplace, company, cubicle, meeting room, boss, job interview, desk work",
+  "aliases": ["office", "workplace", "cubicle", "cubicles", "meeting room", "boardroom", "job"],
+  "look": "interior",
+  "surface": "carpet",
+  "ambience": ["amb_house", 34],
+  "stage": [-9, -5, 9, 6],
+  "lanes": [],
+  "spots": [[-11, 5, 160], [11, 6, 200]],
+  "size": [26, 18, 10],
+  "floor": "#b8ada2",
+  "walls": {"back": "#e7e2da", "left": "#ded8cf", "right": "#ded8cf"},
+  "ceiling": true,
+  "windows": [{"wall": "back", "x": -7, "z": 6.2, "w": 5, "h": 3}],
+  "props": [
+    {"kind": "desk", "pos": [-5, -4], "screen": true},
+    {"kind": "desk", "pos": [5, -4], "screen": true},
+    {"kind": "chair", "pos": [-5, -1.8], "yaw": 0},
+    {"kind": "chair", "pos": [5, -1.8], "yaw": 0},
+    {"kind": "shelf", "pos": [-11, -6], "yaw": 0},
+    {"kind": "plant", "pos": [10.5, -6.5]},
+    {"kind": "monitor", "pos": [0, -6.5], "yaw": 0},
+    {"kind": "box", "pos": [-9, 6, 1.2], "size": [5, 2.5, 2.4], "color": "#8b5e34"},
+    {"kind": "box", "pos": [9, 5, 1.0], "size": [3.5, 2.0, 2.0], "color": "#6b7280"}
+  ]
+}

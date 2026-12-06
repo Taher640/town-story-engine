@@ -1,0 +1,1484 @@
+{
+  "places": [
+    {
+      "phrases": [
+        "living room",
+        "sitting room",
+        "lounge"
+      ],
+      "set": "dining_room"
+    },
+    {
+      "phrases": [
+        "dining room",
+        "dinner table",
+        "restaurant"
+      ],
+      "set": "dining_room"
+    },
+    {
+      "phrases": [
+        "doctor's office",
+        "doctor office",
+        "exam room",
+        "hospital room",
+        "hospital",
+        "clinic",
+        "ward"
+      ],
+      "set": "hospital"
+    },
+    {
+      "phrases": [
+        "throne room",
+        "battle arena",
+        "arena",
+        "colosseum",
+        "battlefield",
+        "tournament"
+      ],
+      "set": "arena"
+    },
+    {
+      "phrases": [
+        "football field",
+        "soccer field",
+        "soccer pitch",
+        "stadium",
+        "game day"
+      ],
+      "set": "football_field"
+    },
+    {
+      "phrases": [
+        "classroom",
+        "class room",
+        "school hallway",
+        "hallway",
+        "corridor",
+        "lockers",
+        "detention",
+        "library",
+        "lesson",
+        "class",
+        "assembly",
+        "auditorium",
+        "ceremony"
+      ],
+      "set": "school_hall"
+    },
+    {
+      "phrases": [
+        "outside the school",
+        "outside school",
+        "school yard",
+        "schoolyard",
+        "school entrance",
+        "bus stop",
+        "sidewalk"
+      ],
+      "set": "school_front"
+    },
+    {
+      "phrases": [
+        "cafeteria",
+        "canteen",
+        "lunchroom",
+        "lunch room"
+      ],
+      "set": "cafeteria"
+    },
+    {
+      "phrases": [
+        "bedroom",
+        "bed room",
+        "my room",
+        "his room",
+        "her room",
+        "their room",
+        "apartment",
+        "house",
+        "home",
+        "bed"
+      ],
+      "set": "bedroom"
+    },
+    {
+      "phrases": [
+        "front yard",
+        "driveway",
+        "porch",
+        "family home",
+        "house front"
+      ],
+      "set": "driveway"
+    },
+    {
+      "phrases": [
+        "playground",
+        "park",
+        "garden",
+        "backyard",
+        "yard"
+      ],
+      "set": "park"
+    },
+    {
+      "phrases": [
+        "forest",
+        "woods",
+        "jungle",
+        "campsite",
+        "camp",
+        "clearing",
+        "wilderness"
+      ],
+      "set": "forest"
+    },
+    {
+      "phrases": [
+        "city",
+        "downtown",
+        "town square",
+        "street",
+        "skyscraper",
+        "metropolis"
+      ],
+      "set": "city"
+    },
+    {
+      "phrases": [
+        "office",
+        "workplace",
+        "cubicle",
+        "meeting room",
+        "boardroom",
+        "company"
+      ],
+      "set": "office"
+    },
+    {
+      "phrases": [
+        "kitchen",
+        "pantry",
+        "stove",
+        "fridge"
+      ],
+      "set": "kitchen"
+    },
+    {
+      "phrases": [
+        "north pole",
+        "santa's workshop",
+        "workshop"
+      ],
+      "set": "north_pole"
+    },
+    {
+      "phrases": [
+        "maze",
+        "labyrinth"
+      ],
+      "set": "maze_hall"
+    }
+  ],
+  "actions": [
+    {
+      "words": [
+        "run",
+        "runs",
+        "ran",
+        "running",
+        "sprint",
+        "sprints",
+        "sprinted",
+        "race",
+        "races",
+        "raced",
+        "chase",
+        "chases",
+        "chased",
+        "flee",
+        "flees",
+        "fled",
+        "escape",
+        "escapes",
+        "escaped",
+        "rush",
+        "rushes",
+        "rushed",
+        "dash",
+        "dashes",
+        "dashed"
+      ],
+      "verb": "run"
+    },
+    {
+      "words": [
+        "walk",
+        "walks",
+        "walked",
+        "walking",
+        "enter",
+        "enters",
+        "entered",
+        "arrive",
+        "arrives",
+        "arrived",
+        "approach",
+        "approaches",
+        "approached",
+        "step",
+        "steps",
+        "stepped",
+        "cross",
+        "crosses",
+        "crossed",
+        "leave",
+        "leaves",
+        "left",
+        "head",
+        "heads",
+        "headed",
+        "march",
+        "marches",
+        "marched",
+        "wander",
+        "wanders",
+        "wandered"
+      ],
+      "verb": "walk"
+    },
+    {
+      "words": [
+        "fall",
+        "falls",
+        "fell",
+        "falling",
+        "trip",
+        "trips",
+        "tripped",
+        "slip",
+        "slips",
+        "slipped",
+        "collapse",
+        "collapses",
+        "collapsed",
+        "faint",
+        "faints",
+        "fainted",
+        "faceplant",
+        "faceplants",
+        "faceplanted"
+      ],
+      "verb": "fall"
+    },
+    {
+      "words": [
+        "jump",
+        "jumps",
+        "jumped",
+        "jumping",
+        "leap",
+        "leaps",
+        "leaped",
+        "leapt",
+        "hop",
+        "hops",
+        "hopped"
+      ],
+      "verb": "jump"
+    },
+    {
+      "words": [
+        "wave",
+        "waves",
+        "waved",
+        "waving"
+      ],
+      "verb": "wave"
+    },
+    {
+      "words": [
+        "point",
+        "points",
+        "pointed",
+        "pointing"
+      ],
+      "verb": "point"
+    },
+    {
+      "words": [
+        "nod",
+        "nods",
+        "nodded",
+        "nodding"
+      ],
+      "verb": "nod"
+    },
+    {
+      "words": [
+        "gasp",
+        "gasps",
+        "gasped",
+        "shock",
+        "shocked",
+        "shocking",
+        "startled",
+        "stunned"
+      ],
+      "verb": "shock"
+    },
+    {
+      "words": [
+        "hug",
+        "hugs",
+        "hugged",
+        "hugging",
+        "embrace",
+        "embraces",
+        "embraced"
+      ],
+      "verb": "hug",
+      "needs": "other"
+    },
+    {
+      "words": [
+        "high-five",
+        "high-fives",
+        "high-fived",
+        "high five",
+        "high fives"
+      ],
+      "verb": "high_five",
+      "needs": "other"
+    },
+    {
+      "words": [
+        "give",
+        "gives",
+        "gave",
+        "given",
+        "handed",
+        "handing",
+        "offer",
+        "offers",
+        "offered"
+      ],
+      "verb": "give",
+      "needs": "other"
+    },
+    {
+      "words": [
+        "hold",
+        "holds",
+        "held",
+        "holding",
+        "grab",
+        "grabs",
+        "grabbed",
+        "grip",
+        "grips",
+        "gripped",
+        "carry",
+        "carries",
+        "carried",
+        "carrying"
+      ],
+      "verb": "hold"
+    },
+    {
+      "words": [
+        "eat",
+        "eats",
+        "ate",
+        "eating",
+        "bite",
+        "bites",
+        "bit",
+        "biting",
+        "munch",
+        "munches",
+        "munched"
+      ],
+      "verb": "eat"
+    },
+    {
+      "words": [
+        "sit",
+        "sits",
+        "sat",
+        "sitting"
+      ],
+      "verb": "sit"
+    },
+    {
+      "words": [
+        "stand",
+        "stands",
+        "stood",
+        "standing"
+      ],
+      "verb": "stand"
+    },
+    {
+      "words": [
+        "sleep",
+        "sleeps",
+        "slept",
+        "sleeping",
+        "lie",
+        "lies",
+        "lay",
+        "lying"
+      ],
+      "verb": "sleep"
+    },
+    {
+      "words": [
+        "draw",
+        "draws",
+        "drew",
+        "drawing",
+        "scribble",
+        "scribbles",
+        "scribbled"
+      ],
+      "verb": "draw",
+      "ignore_phrases": [
+        "\\bdraw(?:s|ing|n)?\\s+(?:the\\s+)?attention\\b"
+      ]
+    },
+    {
+      "words": [
+        "ride",
+        "rides",
+        "rode",
+        "riding"
+      ],
+      "verb": "ride"
+    },
+    {
+      "words": [
+        "fly",
+        "flies",
+        "flew",
+        "flying",
+        "soar",
+        "soars",
+        "soared",
+        "hover",
+        "hovers",
+        "hovered"
+      ],
+      "verb": "fly"
+    },
+    {
+      "words": [
+        "vanish",
+        "vanishes",
+        "vanished",
+        "disappear",
+        "disappears",
+        "disappeared",
+        "teleport",
+        "teleports",
+        "teleported"
+      ],
+      "verb": "vanish"
+    },
+    {
+      "words": [
+        "appear",
+        "appears",
+        "appeared",
+        "reappear",
+        "reappears",
+        "reappeared"
+      ],
+      "verb": "show"
+    },
+    {
+      "words": [
+        "dance",
+        "dances",
+        "danced",
+        "dancing"
+      ],
+      "verb": "dance"
+    },
+    {
+      "words": [
+        "clap",
+        "claps",
+        "clapped",
+        "cheer",
+        "cheers",
+        "cheered",
+        "celebrate",
+        "celebrates",
+        "celebrated"
+      ],
+      "verb": "clap"
+    },
+    {
+      "words": [
+        "cry",
+        "cries",
+        "cried",
+        "crying",
+        "sob",
+        "sobs",
+        "sobbed",
+        "tears"
+      ],
+      "verb": "cry"
+    },
+    {
+      "words": [
+        "laugh",
+        "laughs",
+        "laughed",
+        "laughing",
+        "giggle",
+        "giggles",
+        "giggled"
+      ],
+      "verb": "laugh"
+    },
+    {
+      "words": [
+        "think",
+        "thinks",
+        "thought",
+        "thinking",
+        "wonder",
+        "wonders",
+        "wondered",
+        "realize",
+        "realizes",
+        "realized"
+      ],
+      "verb": "think"
+    },
+    {
+      "words": [
+        "slap",
+        "slaps",
+        "slapped",
+        "punch",
+        "punches",
+        "punched",
+        "hit",
+        "hits",
+        "fight",
+        "fights",
+        "fought",
+        "attack",
+        "attacks",
+        "attacked",
+        "strike",
+        "strikes",
+        "struck",
+        "defeat",
+        "defeats",
+        "defeated"
+      ],
+      "verb": "slap",
+      "needs": "other"
+    }
+  ],
+  "props": [
+    {
+      "words": [
+        "paper glider",
+        "glider",
+        "paper plane",
+        "paper airplane",
+        "paper aeroplane"
+      ],
+      "prop": "glider",
+      "hand": true
+    },
+    {
+      "words": [
+        "desk",
+        "desks"
+      ],
+      "prop": "desk"
+    },
+    {
+      "words": [
+        "phone",
+        "phones",
+        "cellphone",
+        "cell phone",
+        "smartphone"
+      ],
+      "prop": "phone",
+      "hand": true
+    },
+    {
+      "words": [
+        "mug",
+        "mugs",
+        "cup",
+        "cups"
+      ],
+      "prop": "mug",
+      "hand": true
+    },
+    {
+      "words": [
+        "ticket",
+        "tickets"
+      ],
+      "prop": "ticket",
+      "hand": true
+    },
+    {
+      "words": [
+        "cookie",
+        "cookies"
+      ],
+      "prop": "cookie",
+      "hand": true
+    },
+    {
+      "words": [
+        "pizza",
+        "pizza slice"
+      ],
+      "prop": "pizza_slice",
+      "hand": true
+    },
+    {
+      "words": [
+        "homework",
+        "book",
+        "books",
+        "notebook",
+        "paper",
+        "papers"
+      ],
+      "prop": "homework",
+      "hand": true
+    },
+    {
+      "words": [
+        "marker",
+        "markers",
+        "pen",
+        "pens",
+        "pencil",
+        "pencils"
+      ],
+      "prop": "marker",
+      "hand": true
+    },
+    {
+      "words": [
+        "envelope",
+        "letter",
+        "letters",
+        "note",
+        "notes"
+      ],
+      "prop": "envelope",
+      "hand": true
+    },
+    {
+      "words": [
+        "camera"
+      ],
+      "prop": "camera",
+      "hand": true
+    },
+    {
+      "words": [
+        "controller",
+        "game controller"
+      ],
+      "prop": "controller",
+      "hand": true
+    },
+    {
+      "words": [
+        "ball",
+        "balls",
+        "soccer ball",
+        "football"
+      ],
+      "prop": "soccer_ball"
+    },
+    {
+      "words": [
+        "key",
+        "keys"
+      ],
+      "prop": "silver_key",
+      "hand": true
+    },
+    {
+      "words": [
+        "treasure chest",
+        "chest"
+      ],
+      "prop": "treasure_chest"
+    },
+    {
+      "words": [
+        "map",
+        "maps"
+      ],
+      "prop": "map_paper",
+      "hand": true
+    },
+    {
+      "words": [
+        "microphone",
+        "mic"
+      ],
+      "prop": "microphone"
+    },
+    {
+      "words": [
+        "bike",
+        "bicycle"
+      ],
+      "prop": "bike"
+    },
+    {
+      "words": [
+        "gem",
+        "crystal",
+        "diamond"
+      ],
+      "prop": "gem"
+    }
+  ],
+  "boxes": [
+    {
+      "words": [
+        "backpack",
+        "bag",
+        "schoolbag"
+      ],
+      "size": [
+        1.5,
+        1.0,
+        2.2
+      ],
+      "color": "#2563eb"
+    },
+    {
+      "words": [
+        "sword",
+        "blade"
+      ],
+      "size": [
+        0.3,
+        3.5,
+        0.3
+      ],
+      "color": "#cbd5e1"
+    },
+    {
+      "words": [
+        "wand",
+        "staff"
+      ],
+      "size": [
+        0.2,
+        1.8,
+        0.2
+      ],
+      "color": "#a855f7"
+    },
+    {
+      "words": [
+        "crown"
+      ],
+      "size": [
+        1.3,
+        1.3,
+        0.6
+      ],
+      "color": "#facc15"
+    },
+    {
+      "words": [
+        "shield"
+      ],
+      "size": [
+        0.4,
+        2.4,
+        3.0
+      ],
+      "color": "#64748b"
+    },
+    {
+      "words": [
+        "laptop",
+        "computer"
+      ],
+      "size": [
+        1.9,
+        0.3,
+        1.3
+      ],
+      "color": "#334155"
+    },
+    {
+      "words": [
+        "box",
+        "crate"
+      ],
+      "size": [
+        1.6,
+        1.6,
+        1.6
+      ],
+      "color": "#a16207"
+    },
+    {
+      "words": [
+        "rock",
+        "stone"
+      ],
+      "size": [
+        1.2,
+        1.2,
+        1.0
+      ],
+      "color": "#6b7280"
+    },
+    {
+      "words": [
+        "flower",
+        "flowers"
+      ],
+      "size": [
+        0.3,
+        0.3,
+        1.2
+      ],
+      "color": "#f472b6"
+    },
+    {
+      "words": [
+        "potion",
+        "bottle"
+      ],
+      "size": [
+        0.5,
+        0.5,
+        0.9
+      ],
+      "color": "#22c55e"
+    }
+  ],
+  "effects": [
+    {
+      "words": [
+        "magic",
+        "magical",
+        "sparkle",
+        "sparkles",
+        "spark",
+        "sparks",
+        "glow",
+        "glows",
+        "glowing",
+        "energy",
+        "power",
+        "powers",
+        "lightning",
+        "aura",
+        "shine",
+        "shines",
+        "shining",
+        "shimmer",
+        "shimmers"
+      ],
+      "kind": "sparkle",
+      "n": 3,
+      "area": 1.2
+    },
+    {
+      "words": [
+        "flash",
+        "flashes",
+        "flashed",
+        "burst",
+        "bursts",
+        "explode",
+        "explodes",
+        "exploded",
+        "explosion",
+        "blinding"
+      ],
+      "kind": "flash",
+      "color": "#ffffff",
+      "peak": 0.55,
+      "frames": 5
+    },
+    {
+      "words": [
+        "fire",
+        "flame",
+        "flames",
+        "burn",
+        "burns",
+        "burning"
+      ],
+      "kind": "flash",
+      "color": "#fb923c",
+      "peak": 0.35,
+      "frames": 4
+    },
+    {
+      "words": [
+        "dust",
+        "smoke",
+        "smoky"
+      ],
+      "kind": "dust",
+      "n": 7,
+      "spread": 1.8
+    },
+    {
+      "words": [
+        "crash",
+        "crashes",
+        "crashed",
+        "slam",
+        "slams",
+        "slammed",
+        "smash",
+        "smashes",
+        "smashed"
+      ],
+      "kind": "impact",
+      "radius": 1.8
+    }
+  ],
+  "faces": [
+    {
+      "words": [
+        "smile",
+        "smiles",
+        "smiled",
+        "grin",
+        "grins",
+        "grinned",
+        "happy",
+        "cheerful"
+      ],
+      "face": "happy"
+    },
+    {
+      "words": [
+        "sad",
+        "unhappy",
+        "upset",
+        "frown",
+        "frowns",
+        "frowned",
+        "miserable"
+      ],
+      "face": "sad"
+    },
+    {
+      "words": [
+        "angry",
+        "furious",
+        "mad",
+        "yell",
+        "yells",
+        "yelled",
+        "shout",
+        "shouts",
+        "shouted"
+      ],
+      "face": "angry"
+    },
+    {
+      "words": [
+        "scared",
+        "afraid",
+        "terrified",
+        "fear",
+        "fears",
+        "fearful"
+      ],
+      "face": "shock"
+    },
+    {
+      "words": [
+        "love",
+        "loves",
+        "loved",
+        "blush",
+        "blushes",
+        "blushed",
+        "crush"
+      ],
+      "face": "love"
+    }
+  ],
+  "roles": [
+    {
+      "words": [
+        "doctor",
+        "physician",
+        "surgeon"
+      ],
+      "avatar": "doctor"
+    },
+    {
+      "words": [
+        "nurse"
+      ],
+      "avatar": "doctor_suit"
+    },
+    {
+      "words": [
+        "teacher",
+        "professor",
+        "tutor"
+      ],
+      "avatar": "teacher"
+    },
+    {
+      "words": [
+        "principal",
+        "headmaster"
+      ],
+      "avatar": "principal"
+    },
+    {
+      "words": [
+        "lunch lady",
+        "lunchlady",
+        "cook",
+        "chef"
+      ],
+      "avatar": "lunchlady"
+    },
+    {
+      "words": [
+        "santa",
+        "santa claus"
+      ],
+      "avatar": "santa"
+    },
+    {
+      "words": [
+        "mrs claus",
+        "mrs. claus"
+      ],
+      "avatar": "mrsclaus"
+    },
+    {
+      "words": [
+        "mom",
+        "mother",
+        "mum"
+      ],
+      "avatar": "mom"
+    },
+    {
+      "words": [
+        "dad",
+        "father"
+      ],
+      "avatar": "dad"
+    },
+    {
+      "words": [
+        "grandma",
+        "grandmother",
+        "granny"
+      ],
+      "avatar": "grandma"
+    },
+    {
+      "words": [
+        "mayor"
+      ],
+      "avatar": "mayor"
+    },
+    {
+      "words": [
+        "pizza guy",
+        "pizza delivery",
+        "delivery guy"
+      ],
+      "avatar": "pizza_guy"
+    },
+    {
+      "words": [
+        "robot"
+      ],
+      "avatar": "fogg"
+    },
+    {
+      "words": [
+        "alien",
+        "creature",
+        "monster"
+      ],
+      "avatar": "fogg"
+    }
+  ],
+  "unsupported": [
+    {
+      "words": [
+        "swim",
+        "swims",
+        "swam",
+        "swimming"
+      ],
+      "reason": "swimming needs water, a pool set and a swim animation"
+    },
+    {
+      "words": [
+        "drive",
+        "drives",
+        "drove",
+        "driving"
+      ],
+      "reason": "driving needs a vehicle and a driving animation"
+    },
+    {
+      "words": [
+        "climb",
+        "climbs",
+        "climbed",
+        "climbing"
+      ],
+      "reason": "climbing needs a climbable surface and a climb animation"
+    },
+    {
+      "words": [
+        "throw",
+        "throws",
+        "threw",
+        "thrown",
+        "throwing"
+      ],
+      "reason": "throwing needs a flying prop and a throw animation"
+    },
+    {
+      "words": [
+        "kick",
+        "kicks",
+        "kicked",
+        "kicking"
+      ],
+      "reason": "kicking needs a kick animation (not built yet)"
+    },
+    {
+      "words": [
+        "shoot",
+        "shoots",
+        "shot",
+        "shooting"
+      ],
+      "reason": "shooting needs a projectile and a ranged attack animation"
+    }
+  ],
+  "fallback_avatars": [
+    "kai",
+    "mia",
+    "zoe",
+    "nora",
+    "theo",
+    "ivy",
+    "dex",
+    "milo",
+    "lily",
+    "remy"
+  ],
+  "casting_pools": {
+    "kid": [
+      "kai",
+      "mia",
+      "zoe",
+      "nora",
+      "theo",
+      "ivy",
+      "dex",
+      "milo",
+      "lily",
+      "remy",
+      "ben",
+      "jax",
+      "red",
+      "skye",
+      "tess"
+    ],
+    "adult": [
+      "mom",
+      "dad",
+      "teacher",
+      "principal",
+      "rosa",
+      "mayor",
+      "lunchlady",
+      "doctor",
+      "fogg",
+      "pizza_guy"
+    ],
+    "elder": [
+      "grandma",
+      "gary",
+      "santa"
+    ],
+    "default": [
+      "kai",
+      "mia",
+      "zoe",
+      "nora",
+      "theo",
+      "ivy",
+      "dex",
+      "milo",
+      "lily",
+      "remy"
+    ]
+  },
+  "avatar_traits": {
+    "ben": {
+      "gender": "male",
+      "age": "kid"
+    },
+    "dad": {
+      "gender": "male",
+      "age": "adult"
+    },
+    "dad_rain": {
+      "gender": "male",
+      "age": "adult"
+    },
+    "dex": {
+      "gender": "male",
+      "age": "kid"
+    },
+    "doctor": {
+      "gender": "male",
+      "age": "adult"
+    },
+    "doctor_suit": {
+      "gender": "male",
+      "age": "adult"
+    },
+    "fogg": {
+      "gender": "male",
+      "age": "adult"
+    },
+    "gary": {
+      "gender": "male",
+      "age": "elder"
+    },
+    "grandma": {
+      "gender": "female",
+      "age": "elder"
+    },
+    "holly": {
+      "gender": "female",
+      "age": "kid"
+    },
+    "ivy": {
+      "gender": "female",
+      "age": "kid"
+    },
+    "jax": {
+      "gender": "male",
+      "age": "kid"
+    },
+    "kai": {
+      "gender": "male",
+      "age": "kid"
+    },
+    "lily": {
+      "gender": "female",
+      "age": "kid"
+    },
+    "lunchlady": {
+      "gender": "female",
+      "age": "adult"
+    },
+    "mayor": {
+      "gender": "male",
+      "age": "adult"
+    },
+    "mia": {
+      "gender": "female",
+      "age": "kid"
+    },
+    "milo": {
+      "gender": "male",
+      "age": "kid"
+    },
+    "mom": {
+      "gender": "female",
+      "age": "adult"
+    },
+    "mrsclaus": {
+      "gender": "female",
+      "age": "adult"
+    },
+    "nora": {
+      "gender": "female",
+      "age": "kid"
+    },
+    "pip": {
+      "gender": "male",
+      "age": "kid"
+    },
+    "pizza_guy": {
+      "gender": "male",
+      "age": "adult"
+    },
+    "principal": {
+      "gender": "neutral",
+      "age": "adult"
+    },
+    "red": {
+      "gender": "male",
+      "age": "kid"
+    },
+    "remy": {
+      "gender": "male",
+      "age": "kid"
+    },
+    "rosa": {
+      "gender": "female",
+      "age": "adult"
+    },
+    "santa": {
+      "gender": "male",
+      "age": "elder"
+    },
+    "skye": {
+      "gender": "female",
+      "age": "kid"
+    },
+    "teacher": {
+      "gender": "neutral",
+      "age": "adult"
+    },
+    "tess": {
+      "gender": "female",
+      "age": "kid"
+    },
+    "theo": {
+      "gender": "male",
+      "age": "kid"
+    },
+    "zoe": {
+      "gender": "female",
+      "age": "kid"
+    }
+  },
+  "trait_words": {
+    "female": [
+      "girl",
+      "girls",
+      "woman",
+      "women",
+      "female",
+      "lady",
+      "mother",
+      "mom",
+      "mum",
+      "sister",
+      "daughter",
+      "aunt",
+      "grandma",
+      "grandmother",
+      "granny",
+      "queen",
+      "princess",
+      "waitress",
+      "nurse",
+      "she",
+      "her",
+      "hers"
+    ],
+    "male": [
+      "boy",
+      "boys",
+      "man",
+      "men",
+      "male",
+      "guy",
+      "father",
+      "dad",
+      "brother",
+      "son",
+      "uncle",
+      "grandpa",
+      "grandfather",
+      "king",
+      "prince",
+      "he",
+      "him",
+      "his"
+    ],
+    "kid": [
+      "kid",
+      "kids",
+      "child",
+      "children",
+      "little",
+      "young",
+      "schoolgirl",
+      "schoolboy",
+      "classmate",
+      "student"
+    ],
+    "teen": [
+      "teen",
+      "teenager",
+      "teenaged",
+      "adolescent"
+    ],
+    "adult": [
+      "adult",
+      "grown-up",
+      "grownup",
+      "parent",
+      "mother",
+      "father",
+      "teacher",
+      "doctor",
+      "nurse",
+      "mayor",
+      "worker"
+    ],
+    "elder": [
+      "old",
+      "elderly",
+      "elder",
+      "grandma",
+      "grandmother",
+      "grandpa",
+      "grandfather",
+      "granny",
+      "senior"
+    ]
+  },
+  "night_words": [
+    "night",
+    "midnight",
+    "dark",
+    "darkness",
+    "moon",
+    "moonlight",
+    "stars",
+    "evening"
+  ]
+}

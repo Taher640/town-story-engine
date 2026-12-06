@@ -1,0 +1,28 @@
+{
+  "use": "city, downtown, town square, street, skyscrapers, traffic, superhero city, urban",
+  "aliases": ["city", "downtown", "town square", "street", "skyscraper", "skyscrapers", "traffic", "urban", "metropolis"],
+  "look": "day",
+  "surface": "concrete",
+  "ambience": ["amb_street", 30],
+  "stage": [-20, -12, 20, 12],
+  "lanes": [[-40, -18, 40, -18], [-40, 18, 40, 18]],
+  "spots": [[-26, 14, 180], [26, 14, 180]],
+  "size": [100, 80, 40],
+  "floor": "#4b5563",
+  "props": [
+    {"kind": "building", "pos": [-32, -24], "size": [18, 14, 38], "color": "#334155"},
+    {"kind": "building", "pos": [-10, -30], "size": [20, 16, 28], "color": "#475569"},
+    {"kind": "building", "pos": [14, -28], "size": [16, 12, 44], "color": "#1e293b"},
+    {"kind": "building", "pos": [34, -20], "size": [14, 14, 32], "color": "#374151"},
+    {"kind": "building", "pos": [-34, 18], "size": [16, 12, 26], "color": "#4b5563"},
+    {"kind": "building", "pos": [30, 22], "size": [18, 14, 36], "color": "#334155"},
+    {"kind": "street", "pos": [0, -16]},
+    {"kind": "street", "pos": [0, 16]},
+    {"kind": "car", "pos": [-12, -19], "yaw": 90, "color": "#dc2626"},
+    {"kind": "car", "pos": [14, 19], "yaw": -90, "color": "#2563eb"},
+    {"kind": "streetlamp", "pos": [-24, 14]},
+    {"kind": "streetlamp", "pos": [24, 14]},
+    {"kind": "plant", "pos": [-24, 8]},
+    {"kind": "plant", "pos": [24, 8]}
+  ]
+}

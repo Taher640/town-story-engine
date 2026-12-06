@@ -64,11 +64,6 @@
    "do": [
     {
      "who": "leo",
-     "do": "get_up",
-     "at": 0
-    },
-    {
-     "who": "leo",
      "do": "face",
      "face": "angry",
      "at": "w1"
